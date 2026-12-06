@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing (kelipatan 4dp) -->
+    <dimen name="gutter_xs">4dp</dimen>
+    <dimen name="gutter_sm">8dp</dimen>
+    <dimen name="gutter_md">12dp</dimen>
+    <dimen name="gutter_lg">16dp</dimen>
+    <dimen name="gutter_xl">24dp</dimen>
+    <dimen name="section">24dp</dimen>
+    <dimen name="page_margin">16dp</dimen>
+
+    <!-- Corner radius -->
+    <dimen name="rounded_sm">6dp</dimen>
+    <dimen name="rounded_default">10dp</dimen>
+    <dimen name="rounded_md">12dp</dimen>
+    <dimen name="rounded_lg">16dp</dimen>
+    <dimen name="rounded_xl">24dp</dimen>
+    <dimen name="rounded_full">9999dp</dimen>
+
+    <!-- Komponen -->
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="input_height">52dp</dimen>
+    <dimen name="border_width">1dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="icon_size_sm">18dp</dimen>
+    <dimen name="bottom_bar_height">64dp</dimen>
+    <dimen name="logo_size">72dp</dimen>
+    <dimen name="avatar_size">48dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+
+    <!-- Ukuran teks -->
+    <dimen name="text_display">40sp</dimen>
+    <dimen name="text_headline_lg">28sp</dimen>
+    <dimen name="text_headline_md">22sp</dimen>
+    <dimen name="text_title_lg">18sp</dimen>
+    <dimen name="text_title_md">16sp</dimen>
+    <dimen name="text_body_lg">16sp</dimen>
+    <dimen name="text_body_md">14sp</dimen>
+    <dimen name="text_body_sm">12sp</dimen>
+    <dimen name="text_label_lg">14sp</dimen>
+    <dimen name="text_label_md">12sp</dimen>
+    <dimen name="text_label_sm">11sp</dimen>
+</resources>
