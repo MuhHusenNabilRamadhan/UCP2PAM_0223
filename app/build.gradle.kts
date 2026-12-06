@@ -52,34 +52,26 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
-
     // Navigation Compose
     implementation(libs.androidx.navigation.compose)
-
     // ViewModel (MVVM)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-
     // Retrofit & OkHttp
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging.interceptor)
-
     // DataStore (JWT Token)
     implementation(libs.androidx.datastore.preferences)
-
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
-
     // Unit Testing
     testImplementation(libs.junit)
-
     // Instrumentation Testing
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
-
     // Debug
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
