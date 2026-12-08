@@ -1,4 +1,8 @@
 package com.example.ternakku.uicontroller.route
 
-object DestinasiLogin {
+import com.example.ternakku.R
+
+object DestinasiLogin : DestinasiNavigasi {
+    override val route = "login"
+    override val titleRes = R.string.login_judul
 }
