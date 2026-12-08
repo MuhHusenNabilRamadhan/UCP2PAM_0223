@@ -1,12 +1,8 @@
 <resources>
     <string name="app_name">Ternakku</string>
     <string name="app_tagline">Sistem Manajemen Katalog Peternakan</string>
-    <string name="app_subtitle">Manajemen Katalog &amp; Operasional Peternakan</string>
+    <string name="app_subtitle">Manajemen Katalog Peternakan</string>
     <string name="memuat_sesi">Memeriksa sesi…</string>
-
-    <!-- Peran -->
-    <string name="role_pemilik">Pemilik</string>
-    <string name="role_petugas">Petugas</string>
 
     <!-- Navigasi -->
     <string name="nav_dashboard">Dashboard</string>
@@ -16,20 +12,20 @@
 
     <!-- Login -->
     <string name="login_judul">Masuk ke akun</string>
-    <string name="login_deskripsi">Gunakan akun yang diberikan Pemilik untuk mengelola katalog ternak.</string>
+    <string name="login_deskripsi">Gunakan akun yang sudah terdaftar untuk mengelola katalog ternak.</string>
     <string name="label_email">Email</string>
     <string name="label_username">Nama pengguna</string>
     <string name="label_password">Kata sandi</string>
-    <string name="hint_email">nama@ternakku.id</string>
+    <string name="hint_email">nama@gmail.com</string>
     <string name="hint_password">Masukkan kata sandi</string>
     <string name="btn_masuk">Masuk</string>
-    <string name="login_info">Akun Petugas dibuat oleh Pemilik. Hubungi Pemilik jika lupa kata sandi.</string>
+    <string name="login_info">Gunakan email dan kata sandi akun Anda untuk masuk.</string>
     <string name="tampilkan_password">Tampilkan kata sandi</string>
     <string name="sembunyikan_password">Sembunyikan kata sandi</string>
 
     <!-- Dashboard -->
-    <string name="dashboard_total">Total Ternak Terdaftar</string>
-    <string name="dashboard_satuan">ekor dalam katalog</string>
+    <string name="dashboard_total">Total Ternak </string>
+    <string name="dashboard_satuan">ekor terdaftar</string>
     <string name="dashboard_tersedia">Tersedia</string>
     <string name="dashboard_terjual">Terjual</string>
     <string name="dashboard_data_terbaru">Data terbaru</string>
@@ -60,7 +56,6 @@
     <string name="label_harga">Harga</string>
     <string name="btn_edit_katalog">Edit Data Katalog</string>
     <string name="btn_hapus_katalog">Hapus dari Katalog</string>
-    <string name="detail_info_petugas">Petugas dapat mengubah data, tetapi tidak dapat menghapus ternak. Pengahapusan hanya oleh Pemilik.</string>
 
     <!-- Form entry & edit -->
     <string name="entry_judul">Tambah ternak</string>
@@ -68,34 +63,24 @@
     <string name="label_nama">Nama ternak</string>
     <string name="hint_nama">Contoh: Sapi Limosin</string>
     <string name="label_harga_jual">Harga jual</string>
-    <string name="hint_tanggal">dd/mm/yyyy</string>
+    <string name="hint_tanggal">yyyy-mm-dd</string>
     <string name="hint_harga">0</string>
     <string name="pilih_jenis">Pilih jenis</string>
     <string name="btn_simpan_ternak">Simpan Ternak</string>
     <string name="btn_simpan_perubahan">Simpan Perubahan</string>
 
-    <!-- Kelola petugas -->
-    <string name="user_judul">Kelola petugas</string>
-    <string name="user_manajemen">Manajemen Petugas</string>
-    <string name="user_jumlah">%1$d petugas aktif</string>
-    <string name="btn_tambah_petugas">Tambah</string>
-    <string name="user_form_judul">Tambah akun petugas</string>
-    <string name="user_edit_judul">Edit akun petugas</string>
-    <string name="hint_username">Contoh: budi_santoso</string>
-    <string name="hint_email_petugas">budi.santoso@ternakku.id</string>
-    <string name="hint_password_min">Minimal 6 karakter</string>
-    <string name="btn_simpan_akun">Simpan Akun</string>
-
     <!-- Profil -->
     <string name="profil_judul">Profil</string>
-    <string name="profil_hak_akses">Hak akses peran</string>
-    <string name="profil_katalog_ternak">Katalog Ternak</string>
-    <string name="profil_kelola_petugas">Kelola Petugas</string>
-    <string name="profil_data_kelola">Data Kelola</string>
-    <string name="akses_penuh">Penuh</string>
-    <string name="akses_terbatas">Terbatas</string>
-    <string name="akses_tidak_ada">Tidak ada</string>
+    <string name="profil_info_akun">Informasi akun</string>
     <string name="btn_keluar">Keluar dari Akun</string>
+
+    <string name="register_judul">Buat akun baru</string>
+    <string name="btn_daftar">Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+    <string name="pesan_register_berhasil">Registrasi berhasil, silakan masuk</string>
+    <string name="hint_password_min">Password minimal 8 karakter</string>
+    <string name="hint_username">Username minimal 3 karakter</string>
 
     <!-- Dialog -->
     <string name="dialog_hapus_judul">Hapus ternak?</string>
@@ -112,7 +97,6 @@
     <string name="pesan_gagal_muat">Gagal memuat data</string>
     <string name="pesan_login_gagal">Email atau kata sandi salah</string>
     <string name="pesan_sesi_habis">Sesi berakhir, silakan masuk kembali</string>
-    <string name="pesan_tanpa_akses">Anda tidak memiliki akses untuk aksi ini</string>
     <string name="pesan_koneksi">Tidak dapat terhubung ke server</string>
     <string name="pesan_berhasil_simpan">Data berhasil disimpan</string>
     <string name="pesan_berhasil_hapus">Data berhasil dihapus</string>
