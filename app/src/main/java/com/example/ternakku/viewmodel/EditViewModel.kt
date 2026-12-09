@@ -6,7 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.ternakku.R
 import com.example.ternakku.modeldata.DetailHewan
+import com.example.ternakku.modeldata.Pesan
 import com.example.ternakku.modeldata.UIStateHewan
 import com.example.ternakku.modeldata.isSesiHabis
 import com.example.ternakku.modeldata.pesanError
@@ -32,7 +34,7 @@ class EditViewModel(
         private set
     var gagalMuat by mutableStateOf(false)
         private set
-    var errorMessage by mutableStateOf<String?>(null)
+    var errorMessage by mutableStateOf<Pesan?>(null)
         private set
     var sesiHabis by mutableStateOf(false)
         private set
@@ -71,7 +73,7 @@ class EditViewModel(
     fun simpan(onSukses: () -> Unit) {
         tampilError = true
         if (hitungError(uiState.detailHewan, true).adaError) {
-            errorMessage = "Periksa kolom yang berwarna merah"
+            errorMessage = Pesan(R.string.pesan_periksa_kolom)
             return
         }
         viewModelScope.launch {

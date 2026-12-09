@@ -7,6 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ternakku.modeldata.Hewan
+import com.example.ternakku.modeldata.Pesan
 import com.example.ternakku.modeldata.isSesiHabis
 import com.example.ternakku.modeldata.pesanError
 import com.example.ternakku.repositori.RepositoryAuth
@@ -16,7 +17,7 @@ import kotlinx.coroutines.launch
 sealed interface StatusDetail {
     object Loading : StatusDetail
     data class Success(val hewan: Hewan) : StatusDetail
-    data class Error(val pesan: String) : StatusDetail
+    data class Error(val pesan: Pesan) : StatusDetail
 }
 
 class DetailViewModel(
@@ -31,7 +32,7 @@ class DetailViewModel(
         private set
     var sesiHabis by mutableStateOf(false)
         private set
-    var pesanError by mutableStateOf<String?>(null)
+    var errorHapus by mutableStateOf<Pesan?>(null)
         private set
 
     fun muatData() {
@@ -59,7 +60,7 @@ class DetailViewModel(
                     repoAuth.logout()
                     sesiHabis = true
                 }
-                pesanError = pesanError(e)
+                errorHapus = pesanError(e)
             }
         }
     }

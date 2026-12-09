@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ternakku.modeldata.Hewan
+import com.example.ternakku.modeldata.Pesan
 import com.example.ternakku.modeldata.isSesiHabis
 import com.example.ternakku.modeldata.pesanError
 import com.example.ternakku.repositori.RepositoryAuth
@@ -22,7 +23,7 @@ data class RingkasanTernak(
 sealed interface StatusDashboard {
     object Loading : StatusDashboard
     data class Success(val ringkasan: RingkasanTernak) : StatusDashboard
-    data class Error(val pesan: String) : StatusDashboard
+    data class Error(val pesan: Pesan) : StatusDashboard
 }
 
 class DashboardViewModel(

@@ -5,10 +5,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.ternakku.modeldata.Pesan
+import com.example.ternakku.modeldata.pesanEmailError
 import com.example.ternakku.modeldata.pesanError
+import com.example.ternakku.modeldata.pesanPasswordError
 import com.example.ternakku.repositori.RepositoryAuth
 import kotlinx.coroutines.launch
-import com.example.ternakku.modeldata.pesanEmailError
 
 class LoginViewModel(private val repo: RepositoryAuth) : ViewModel() {
     var email by mutableStateOf("")
@@ -17,18 +19,14 @@ class LoginViewModel(private val repo: RepositoryAuth) : ViewModel() {
         private set
     var isLoading by mutableStateOf(false)
         private set
-    var errorMessage by mutableStateOf<String?>(null)
+    var errorMessage by mutableStateOf<Pesan?>(null)
         private set
 
-    val emailError: String?
+    val emailError: Pesan?
         get() = pesanEmailError(email, tampilError)
 
-    val passwordError: String?
-        get() = when {
-            password.isBlank() -> if (tampilError) "Kata sandi wajib diisi" else null
-            password.length < 6 -> "Kata sandi minimal 6 karakter"
-            else -> null
-        }
+    val passwordError: Pesan?
+        get() = pesanPasswordError(password, tampilError)
 
     fun login(onSukses: () -> Unit) {
         tampilError = true
