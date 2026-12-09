@@ -18,7 +18,7 @@ class JaringanRepositoryKatalog(
     override suspend fun getHewan(): List<Hewan> = api.getHewan().data
 
     override suspend fun getHewanById(id: Int): Hewan =
-        api.getHewanById(id).data ?: throw Exception("Hewan tidak ditemukan")
+        api.getHewanById(id).data ?: throw NoSuchElementException()
 
     override suspend fun tambahHewan(data: HewanRequest) {
         api.tambahHewan(data)
