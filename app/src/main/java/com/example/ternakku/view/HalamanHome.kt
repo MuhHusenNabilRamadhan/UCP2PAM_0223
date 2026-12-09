@@ -1,17 +1,14 @@
 package com.example.ternakku.view
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -19,16 +16,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
+import com.example.ternakku.modeldata.DAFTAR_JENIS
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.uicontroller.route.DestinasiHome
 import com.example.ternakku.uicontroller.route.DestinasiProfil
 import com.example.ternakku.viewmodel.HomeViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
 import com.example.ternakku.viewmodel.StatusHome
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 
 @Composable
 fun HalamanHome(
@@ -38,8 +32,9 @@ fun HalamanHome(
     onSesiHabis: () -> Unit,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    var menuFilter by remember { mutableStateOf(false) }
+
     LaunchedEffect(viewModel.sesiHabis) { if (viewModel.sesiHabis) onSesiHabis() }
-    // Muat data setiap layar ini tampil
     LaunchedEffect(Unit) { viewModel.muatData() }
 
     Scaffold(
@@ -56,10 +51,7 @@ fun HalamanHome(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
-                Icon(
-                    Icons.Default.Add,
-                    contentDescription = stringResource(R.string.btn_tambah_ternak)
-                )
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_tambah))
             }
         }
     ) { padding ->
@@ -70,7 +62,6 @@ fun HalamanHome(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)
             )
-            var menuFilter by remember { mutableStateOf(false) }
 
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -88,13 +79,25 @@ fun HalamanHome(
 
                 Box {
                     FilterChip(
-                        selected = viewModel.filterJenis != "Semua",
+                        selected = viewModel.filterJenis != null,
                         onClick = { menuFilter = true },
-                        label = { Text(viewModel.filterJenis) },
+                        label = {
+                            Text(viewModel.filterJenis ?: stringResource(R.string.filter_semua))
+                        },
                         trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) }
                     )
-                    DropdownMenu(expanded = menuFilter, onDismissRequest = { menuFilter = false }) {
-                        (listOf("Semua") + DAFTAR_JENIS).forEach { j ->
+                    DropdownMenu(
+                        expanded = menuFilter,
+                        onDismissRequest = { menuFilter = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.filter_semua)) },
+                            onClick = {
+                                viewModel.filterJenis = null
+                                menuFilter = false
+                            }
+                        )
+                        DAFTAR_JENIS.forEach { j ->
                             DropdownMenuItem(
                                 text = { Text(j) },
                                 onClick = {
@@ -106,11 +109,12 @@ fun HalamanHome(
                     }
                 }
             }
-            Spacer(Modifier.height(8.dp))
 
             when (val s = viewModel.status) {
                 is StatusHome.Loading -> LoadingView()
-                is StatusHome.Error -> ErrorView(s.pesan, onRetry = { viewModel.muatData() })
+                is StatusHome.Error -> ErrorView(
+                    s.pesan.muat(), onRetry = { viewModel.muatData() }
+                )
                 is StatusHome.Success -> {
                     val hasil = viewModel.hasilFilter(s.data)
                     if (hasil.isEmpty()) {

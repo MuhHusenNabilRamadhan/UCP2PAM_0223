@@ -13,14 +13,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.ternakku.R
+import com.example.ternakku.modeldata.DAFTAR_JENIS
 import com.example.ternakku.modeldata.DetailHewan
+import com.example.ternakku.modeldata.Pesan
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.viewmodel.ErrorForm
+import com.example.ternakku.viewmodel.jenisDiNama
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
-
-val DAFTAR_JENIS = listOf("Sapi", "Kambing", "Domba", "Ayam", "Babi", "Kuda")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,16 +36,23 @@ fun FormKatalog(
     var menuJenis by remember { mutableStateOf(false) }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Nama
+        // Nama (jenis terisi otomatis jika nama menyebut jenis dan jenis masih kosong)
         OutlinedTextField(
             value = detail.nama,
-            onValueChange = { onValueChange(detail.copy(nama = it)) },
+            onValueChange = { baru ->
+                val tebak = jenisDiNama(baru)
+                onValueChange(
+                    if (tebak != null && detail.jenis.isBlank())
+                        detail.copy(nama = baru, jenis = tebak)
+                    else detail.copy(nama = baru)
+                )
+            },
             label = { Text(stringResource(R.string.label_nama)) },
             placeholder = { Text(stringResource(R.string.hint_nama)) },
             singleLine = true,
             enabled = enabled,
             isError = errors.nama != null,
-            supportingText = { errors.nama?.let { Text(it) } },
+            supportingText = { errors.nama?.let { Text(it.muat()) } },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -61,7 +70,7 @@ fun FormKatalog(
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = menuJenis) },
                 enabled = enabled,
                 isError = errors.jenis != null,
-                supportingText = { errors.jenis?.let { Text(it) } },
+                supportingText = { errors.jenis?.let { Text(it.muat()) } },
                 modifier = Modifier
                     .menuAnchor(MenuAnchorType.PrimaryNotEditable)
                     .fillMaxWidth()
@@ -96,12 +105,12 @@ fun FormKatalog(
             onValueChange = { v -> onValueChange(detail.copy(harga = v.filter { it.isDigit() })) },
             label = { Text(stringResource(R.string.label_harga_jual)) },
             placeholder = { Text(stringResource(R.string.hint_harga)) },
-            prefix = { Text("Rp ") },
+            prefix = { Text(stringResource(R.string.prefix_rupiah)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             enabled = enabled,
             isError = errors.harga != null,
-            supportingText = { errors.harga?.let { Text(it) } },
+            supportingText = { errors.harga?.let { Text(it.muat()) } },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -132,7 +141,7 @@ fun FormKatalog(
 private fun FieldTanggal(
     nilai: String,
     onPilih: (String) -> Unit,
-    pesanError: String?,
+    pesanError: Pesan?,
     enabled: Boolean
 ) {
     var tampil by remember { mutableStateOf(false) }
@@ -145,15 +154,20 @@ private fun FieldTanggal(
         onValueChange = {},
         readOnly = true,
         label = { Text(stringResource(R.string.label_tanggal_lahir)) },
-        placeholder = { Text("Pilih tanggal") },
+        placeholder = { Text(stringResource(R.string.pilih_tanggal)) },
         trailingIcon = {
             IconButton(onClick = { if (enabled) tampil = true }) {
-                Icon(Icons.Default.DateRange, contentDescription = "Pilih tanggal")
+                Icon(
+                    Icons.Default.DateRange,
+                    contentDescription = stringResource(R.string.cd_pilih_tanggal)
+                )
             }
         },
         enabled = enabled,
         isError = pesanError != null,
-        supportingText = { Text(pesanError ?: "Tidak boleh lebih dari hari ini") },
+        supportingText = {
+            Text(pesanError?.muat() ?: stringResource(R.string.tanggal_info))
+        },
         interactionSource = interaksi,
         modifier = Modifier.fillMaxWidth()
     )
@@ -174,7 +188,7 @@ private fun FieldTanggal(
                 TextButton(onClick = {
                     state.selectedDateMillis?.let { onPilih(formatMillisUtc(it)) }
                     tampil = false
-                }) { Text("Pilih") }
+                }) { Text(stringResource(R.string.btn_pilih)) }
             },
             dismissButton = {
                 TextButton(onClick = { tampil = false }) {

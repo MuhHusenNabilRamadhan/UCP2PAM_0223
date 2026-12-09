@@ -1,5 +1,6 @@
 package com.example.ternakku.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.uicontroller.route.DestinasiDashboard
 import com.example.ternakku.uicontroller.route.DestinasiProfil
 import com.example.ternakku.viewmodel.DashboardViewModel
@@ -33,7 +35,6 @@ fun HalamanDashboard(
     viewModel: DashboardViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     LaunchedEffect(viewModel.sesiHabis) { if (viewModel.sesiHabis) onSesiHabis() }
-    // Muat data setiap layar ini tampil
     LaunchedEffect(Unit) { viewModel.muatData() }
 
     Scaffold(
@@ -50,17 +51,16 @@ fun HalamanDashboard(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
-                Icon(
-                    Icons.Default.Add,
-                    contentDescription = stringResource(R.string.btn_tambah_ternak)
-                )
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cd_tambah))
             }
         }
     ) { padding ->
         when (val s = viewModel.status) {
             is StatusDashboard.Loading -> LoadingView(Modifier.padding(padding))
             is StatusDashboard.Error -> ErrorView(
-                s.pesan, onRetry = { viewModel.muatData() }, modifier = Modifier.padding(padding)
+                s.pesan.muat(),
+                onRetry = { viewModel.muatData() },
+                modifier = Modifier.padding(padding)
             )
             is StatusDashboard.Success -> IsiDashboard(
                 ringkasan = s.ringkasan,
@@ -91,9 +91,7 @@ private fun IsiDashboard(
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
                 ),
-                border = androidx.compose.foundation.BorderStroke(
-                    1.dp, MaterialTheme.colorScheme.outlineVariant
-                )
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Text(

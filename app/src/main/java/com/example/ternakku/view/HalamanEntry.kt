@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.viewmodel.EntryViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
 
@@ -49,8 +50,11 @@ fun HalamanEntry(
             )
 
             viewModel.errorMessage?.let {
-                Text(it, color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall)
+                Text(
+                    it.muat(),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
 
             Button(

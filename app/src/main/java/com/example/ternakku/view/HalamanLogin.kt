@@ -1,5 +1,6 @@
 package com.example.ternakku.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -20,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.viewmodel.LoginViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
 
@@ -59,9 +61,7 @@ fun HalamanLogin(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
             ),
-            border = androidx.compose.foundation.BorderStroke(
-                1.dp, MaterialTheme.colorScheme.outlineVariant
-            )
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
@@ -82,7 +82,7 @@ fun HalamanLogin(
                     placeholder = { Text(stringResource(R.string.hint_email)) },
                     singleLine = true,
                     isError = viewModel.emailError != null,
-                    supportingText = { viewModel.emailError?.let { Text(it) } },
+                    supportingText = { viewModel.emailError?.let { Text(it.muat()) } },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     enabled = !viewModel.isLoading,
                     modifier = Modifier.fillMaxWidth()
@@ -94,7 +94,7 @@ fun HalamanLogin(
                     placeholder = { Text(stringResource(R.string.hint_password)) },
                     singleLine = true,
                     isError = viewModel.passwordError != null,
-                    supportingText = { viewModel.passwordError?.let { Text(it) } },
+                    supportingText = { viewModel.passwordError?.let { Text(it.muat()) } },
                     visualTransformation = if (tampilPassword) VisualTransformation.None
                     else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -115,8 +115,11 @@ fun HalamanLogin(
                 )
 
                 viewModel.errorMessage?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        it.muat(),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
 
                 Button(

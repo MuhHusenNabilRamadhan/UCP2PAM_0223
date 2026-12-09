@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.viewmodel.EditViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
 
@@ -34,7 +35,7 @@ fun HalamanEdit(
     ) { padding ->
         when {
             viewModel.gagalMuat -> ErrorView(
-                viewModel.errorMessage ?: "Gagal memuat data",
+                viewModel.errorMessage?.muat() ?: stringResource(R.string.pesan_gagal_muat),
                 onRetry = { viewModel.muatData() },
                 modifier = Modifier.padding(padding)
             )
@@ -57,8 +58,11 @@ fun HalamanEdit(
                 )
 
                 viewModel.errorMessage?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        it.muat(),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
 
                 Button(

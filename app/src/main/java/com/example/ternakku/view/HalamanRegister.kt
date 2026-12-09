@@ -1,6 +1,7 @@
 package com.example.ternakku.view
 
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,6 +22,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.viewmodel.PenyediaViewModel
 import com.example.ternakku.viewmodel.RegisterViewModel
 
@@ -56,9 +58,7 @@ fun HalamanRegister(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
             ),
-            border = androidx.compose.foundation.BorderStroke(
-                1.dp, MaterialTheme.colorScheme.outlineVariant
-            )
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
@@ -77,7 +77,7 @@ fun HalamanRegister(
                     placeholder = { Text(stringResource(R.string.hint_username)) },
                     singleLine = true,
                     isError = viewModel.usernameError != null,
-                    supportingText = { viewModel.usernameError?.let { Text(it) } },
+                    supportingText = { viewModel.usernameError?.let { Text(it.muat()) } },
                     enabled = !viewModel.isLoading,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -88,7 +88,7 @@ fun HalamanRegister(
                     placeholder = { Text(stringResource(R.string.hint_email)) },
                     singleLine = true,
                     isError = viewModel.emailError != null,
-                    supportingText = { viewModel.emailError?.let { Text(it) } },
+                    supportingText = { viewModel.emailError?.let { Text(it.muat()) } },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     enabled = !viewModel.isLoading,
                     modifier = Modifier.fillMaxWidth()
@@ -100,7 +100,7 @@ fun HalamanRegister(
                     placeholder = { Text(stringResource(R.string.hint_password_min)) },
                     singleLine = true,
                     isError = viewModel.passwordError != null,
-                    supportingText = { viewModel.passwordError?.let { Text(it) } },
+                    supportingText = { viewModel.passwordError?.let { Text(it.muat()) } },
                     visualTransformation = if (tampilPassword) VisualTransformation.None
                     else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -121,8 +121,11 @@ fun HalamanRegister(
                 )
 
                 viewModel.errorMessage?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        it.muat(),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
 
                 Button(

@@ -1,5 +1,6 @@
 package com.example.ternakku.view
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
 import com.example.ternakku.modeldata.Hewan
+import com.example.ternakku.modeldata.muat
 import com.example.ternakku.viewmodel.DetailViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
 import com.example.ternakku.viewmodel.StatusDetail
@@ -32,7 +34,6 @@ fun HalamanDetail(
     var tampilDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(viewModel.sesiHabis) { if (viewModel.sesiHabis) onSesiHabis() }
-    // Muat data setiap layar ini tampil (juga setelah kembali dari Edit)
     LaunchedEffect(Unit) { viewModel.muatData() }
 
     Scaffold(
@@ -47,7 +48,9 @@ fun HalamanDetail(
         when (val s = viewModel.status) {
             is StatusDetail.Loading -> LoadingView(Modifier.padding(padding))
             is StatusDetail.Error -> ErrorView(
-                s.pesan, onRetry = { viewModel.muatData() }, modifier = Modifier.padding(padding)
+                s.pesan.muat(),
+                onRetry = { viewModel.muatData() },
+                modifier = Modifier.padding(padding)
             )
             is StatusDetail.Success -> Column(
                 Modifier
@@ -59,9 +62,12 @@ fun HalamanDetail(
             ) {
                 IsiDetail(s.hewan)
 
-                viewModel.pesanError?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall)
+                viewModel.errorHapus?.let {
+                    Text(
+                        it.muat(),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
 
                 Button(
@@ -121,9 +127,7 @@ private fun IsiDetail(h: Hewan) {
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
         ),
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp, MaterialTheme.colorScheme.outlineVariant
-        )
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(
